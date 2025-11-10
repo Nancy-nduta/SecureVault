@@ -1,0 +1,142 @@
+body {
+  background: #0d0d0d;
+  color: #f5f5f5;
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+.auth-box {
+  max-width: 400px;
+  margin: 100px auto;
+  background: #161616;
+  padding: 40px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 0 20px rgba(255, 0, 100, 0.3);
+}
+
+.auth-box h1 {
+  color: #ff0077;
+}
+
+.auth-box .subtitle {
+  color: #aaa;
+  margin-bottom: 20px;
+}
+
+.auth-box input {
+  width: 80%;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: none;
+  background: #222;
+  color: #fff;
+}
+
+.auth-box button {
+  width: 85%;
+  padding: 10px;
+  background: #ff0077;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: 0.2s;
+}
+
+.auth-box button:hover {
+  background: #ff3399;
+}
+
+.small {
+  margin-top: 15px;
+  color: #999;
+}
+
+.small a {
+  color: #ff0077;
+  text-decoration: none;
+}
+
+.dashboard {
+  max-width: 800px;
+  margin: 50px auto;
+  background: #161616;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 0 15px rgba(255, 0, 100, 0.25);
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.nav h2 {
+  color: #ff0077;
+}
+
+.nav button {
+  background: #ff0077;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  cursor: pointer;
+  color: #fff;
+}
+
+.list .entry {
+  display: flex;
+  justify-content: space-between;
+  background: #1f1f1f;
+  padding: 12px;
+  border-radius: 8px;
+  margin: 8px 0;
+}
+
+.entry button {
+  background: #333;
+  border: none;
+  padding: 6px 10px;
+  margin-left: 5px;
+  border-radius: 5px;
+  color: #fff;
+  cursor: pointer;
+}
+
+.entry button.copy:hover {
+  background: #ff0077;
+}
+
+.entry button.delete:hover {
+  background: #ff3333;
+}
+
+.add-box {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+}
+
+.add-box input {
+  flex: 1;
+  background: #222;
+  border: none;
+  color: white;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.add-box button {
+  background: #ff0077;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 15px;
+  color: white;
+  cursor: pointer;
+}

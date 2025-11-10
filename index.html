@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Secure Vault</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0d1117;
+      color: #e2e8f0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding-top: 40px;
+    }
+
+    main {
+      width: 100%;
+      max-width: 450px;
+      background: #161b22;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    h1 { text-align: center; color: #f8fafc; font-size: 1.8rem; margin-bottom: 1.5rem; }
+    h3, h4 { color: #a1a1aa; margin-bottom: 10px; }
+    p { font-size: 0.9rem; color: #94a3b8; margin-bottom: 15px; }
+
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      background: #21262d;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      color: #f1f5f9;
+      font-size: 0.95rem;
+    }
+
+    input:focus { border-color: #6366f1; outline: none; }
+
+    .password-wrapper { position: relative; }
+
+    .toggle-password {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: #9ca3af;
+      font-size: 1rem;
+      user-select: none;
+      transition: color 0.2s ease;
+    }
+
+    .toggle-password:hover { color: #ffffff; }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      border: none;
+      color: white;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      margin-top: 15px;
+      cursor: pointer;
+      transition: background 0.2s ease-in-out;
+    }
+
+    button:hover { background: linear-gradient(135deg, #4f46e5, #4338ca); }
+    #lock-vault-btn { background: #dc2626; }
+    #lock-vault-btn:hover { background: #b91c1c; }
+
+    hr { border: none; height: 1px; background: #2d333b; margin: 25px 0; }
+
+    #unlock-error, #add-success { font-weight: bold; margin-top: 10px; }
+    #unlock-error { color: #f87171; }
+    #add-success { color: #22c55e; }
+
+    #view-pass { cursor: pointer; color: #9ca3af; font-size: 1.1rem; margin-left: 8px; transition: color 0.2s ease; }
+    #view-pass:hover { color: #fff; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>🔒 My Secure Vault</h1>
+
+    <!-- Setup View -->
+    <div id="setup-view">
+      <h3>Create Your Vault</h3>
+      <p>Set a strong master password to protect your data.</p>
+      <div class="password-wrapper">
+        <input type="password" id="setup-password" placeholder="Enter master password">
+        <span class="toggle-password" id="toggle-setup">Show</span>
+      </div>
+      <button id="create-vault-btn">Create Vault</button>
+    </div>
+
+    <!-- Unlock View -->
+    <div id="unlock-view" style="display:none;">
+      <h3>Unlock Your Vault</h3>
+      <div class="password-wrapper">
+        <input type="password" id="unlock-password" placeholder="Enter master password">
+        <span class="toggle-password" id="toggle-unlock">Show</span>
+      </div>
+      <button id="unlock-vault-btn">Unlock</button>
+      <p id="unlock-error"></p>
+    </div>
+
+    <!-- Vault View -->
+    <div id="vault-view" style="display:none;">
+      <h3>Vault Unlocked</h3>
+      <hr>
+
+      <h4>Add a New Password</h4>
+      <input type="text" id="add-site" placeholder="Website or Service Name">
+      <input type="text" id="add-username" placeholder="Username (optional)">
+      <div class="password-wrapper">
+        <input type="password" id="add-password" placeholder="Enter Password">
+        <span class="toggle-password" id="toggle-add">Show</span>
+      </div>
+      <button id="add-password-btn">Save Password</button>
+      <p id="add-success"></p>
+
+      <hr>
+
+      <h4>Retrieve Password</h4>
+      <input type="text" id="get-site" placeholder="Website or Service Name">
+      <button id="get-password-btn">Retrieve Password</button>
+      <p><strong>Result:</strong> <span id="get-result">...</span></p>
+
+      <hr>
+      <button id="lock-vault-btn">Lock Vault</button>
+    </div>
+  </main>
+
+  <script type="module">
+    import './app.js';
+
+    // Adjust toggle buttons to dynamically switch text
+    function setupToggle(id, inputId) {
+      const toggle = document.getElementById(id);
+      const input = document.getElementById(inputId);
+      toggle.addEventListener('click', () => {
+        const isHidden = input.type === 'password';
+        input.type = isHidden ? 'text' : 'password';
+        toggle.textContent = isHidden ? 'Hide' : 'Show';
+      });
+    }
+
+    setupToggle('toggle-setup', 'setup-password');
+    setupToggle('toggle-unlock', 'unlock-password');
+    setupToggle('toggle-add', 'add-password');
+  </script>
+</body>
+</html>
